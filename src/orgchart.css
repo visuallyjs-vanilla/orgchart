@@ -66,7 +66,7 @@ body {
 
 /* ------------------- edge styles -------------------------- */
 
-.vjs-connector path {
+.vjs-connector-path {
     stroke:black;
     stroke-width: 2px;
 }
