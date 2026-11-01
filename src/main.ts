@@ -1,3 +1,4 @@
+import officeLocations from "./office-locations"
 import "@visuallyjs/browser-ui/css/visuallyjs.css"
 import './style.css'
 import {
@@ -27,3 +28,16 @@ new OrgchartInspector(surface,
 // load data
 surface.model.load({url:"/dataset.json"})
 
+
+const canvas = document.querySelector<HTMLElement>('.vjs-orgchart-canvas')!
+const updateDetails = () => {
+ canvas.classList.toggle('vjs-show-details', surface.getZoom() > 1)
+ canvas.querySelectorAll<HTMLElement>('.vjs-node-location').forEach(el => {
+ const location = officeLocations.find(loc => el.firstChild?.textContent?.trim() === loc.name)
+ const timezone = location?.timezone || ''
+ const target = el.querySelector('.vjs-node-timezone')
+ if(target) target.textContent = timezone ? '(' + (timezone.match(/\((UTC[+-]\d+)\)/)?.[1] || timezone) + ')' : ''
+ })
+}
+surface.bind('zoom', updateDetails)
+surface.model.bind('dataLoadEnd', updateDetails)

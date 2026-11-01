@@ -13,3 +13,13 @@ This is an org chart you can use as a base to build your own org charts. It cont
 - how to zoom in on a specific vertex in the dataset
 
 ![Orgchart Screenshot](https://static.visuallyjs.com/img/app-card/orgchart-2400.png)
+
+## Run locally
+
+```sh
+nvm use v22.13.1
+npm install
+npm run dev
+```
+
+Run `npm run build` to check and build the app. This standalone app uses `@visuallyjs/browser-ui`.

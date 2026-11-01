@@ -17,7 +17,8 @@ function createViewOptions(selectPerson:(p:Vertex) => any):ViewSpec<BrowserEleme
                 template:`<div><img src="/avatars/{{img}}" alt="{{name}}"/>
                     <div>
                         <strong>{{name}}</strong>
-    <span>{{title}}</span>
+    <span class="vjs-node-title">{{title}}</span>
+    <div class="vjs-zoom-details"><div class="vjs-node-status-container"><span class="vjs-node-status" data-online="{{online}}"></span><span class="vjs-node-status-text" data-online="{{online}}"></span></div><a class="vjs-node-email" href="mailto:{{email}}">{{email}}</a><span class="vjs-node-location">{{location}} <span class="vjs-node-timezone"></span></span></div>
     </div></div>`
             }
         }
